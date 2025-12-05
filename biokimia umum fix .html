@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biokimia Interaktif: Edisi Lengkap & Visual</title>
+    <style>
+        :root {
+            --primary: #0056b3;
+            --primary-light: #e7f1ff;
+            --secondary: #6f42c1;
+            --accent: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --text-main: #212529;
+            --text-light: #6c757d;
+            --bg-body: #f4f6f9;
+            --bg-card: #ffffff;
+        }
+
+        body.dark-mode {
+            --primary: #66b0ff;
+            --primary-light: #1a2634;
+            --bg-body: #121212;
+            --bg-card: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-light: #a0a0a0;
+        }
+
+        * { box-sizing: border-box; transition: background 0.3s, color 0.3s; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; margin: 0; background: var(--bg-body); color: var(--text-main); line-height: 1.8; }
+
+        /* --- LAYOUT --- */
+        .app-layout { display: grid; grid-template-columns: 300px 1fr; height: 100vh; overflow: hidden; }
+        
+        /* SIDEBAR */
+        .sidebar { background: var(--bg-card); border-right: 1px solid rgba(0,0,0,0.1); padding: 1.5rem; overflow-y: auto; display: flex; flex-direction: column; }
+        .logo-area { margin-bottom: 2rem; text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 1rem; }
+        .logo-text { font-size: 1.5rem; font-weight: 900; color: var(--primary); letter-spacing: -0.5px; }
+        
+        .nav-btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; margin-bottom: 8px; border: none; background: transparent; color: var(--text-main); font-weight: 600; cursor: pointer; border-radius: 8px; text-align: left; font-size: 0.9rem; transition: all 0.2s; }
+        .nav-btn:hover { background: var(--primary-light); color: var(--primary); transform: translateX(5px); }
+        .nav-btn.active { background: linear-gradient(90deg, var(--primary), var(--secondary)); color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+        /* MAIN CONTENT */
+        .main-content { padding: 0; overflow-y: auto; scroll-behavior: smooth; position: relative; }
+        .content-wrapper { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+
+        /* TYPOGRAPHY */
+        h1 { font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem; }
+        h2 { font-size: 1.8rem; color: var(--secondary); margin-top: 3rem; border-left: 5px solid var(--accent); padding-left: 1rem; }
+        h3 { font-size: 1.4rem; color: var(--text-main); margin-top: 2rem; font-weight: 700; }
+        p, li { margin-bottom: 1rem; text-align: justify; }
+        
+        /* BOXES */
+        .concept-box { background: #e8f5e9; border: 1px solid #c8e6c9; padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; position: relative; }
+        .concept-box::before { content: '💡 Konsep Inti'; position: absolute; top: -12px; left: 20px; background: var(--accent); color: white; padding: 2px 12px; border-radius: 12px; font-size: 0.8rem; font-weight: bold; }
+        .dark-mode .concept-box { background: #1b5e20; border-color: #2e7d32; }
+
+        /* --- VISUALISASI & ANIMASI (CSS ART) --- */
+        .visual-container { 
+            background: #ffffff; border: 2px solid #dee2e6; border-radius: 16px; 
+            padding: 2rem; margin: 2rem 0; text-align: center; overflow: hidden; position: relative;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.02);
+        }
+        .dark-mode .visual-container { background: #2c2c2c; border-color: #444; }
+
+        /* 1. Animasi Enzim (Lock & Key) */
+        .enzyme-demo { position: relative; height: 120px; display: flex; justify-content: center; align-items: center; gap: 20px; }
+        .enzyme { width: 80px; height: 80px; background: var(--primary); border-radius: 50% 50% 40% 40%; position: relative; }
+        .enzyme::after { content: ''; position: absolute; top: 0; left: 25px; width: 30px; height: 30px; background: var(--bg-body); border-radius: 0 0 15px 15px; } /* Active site */
+        .substrate { width: 30px; height: 30px; background: var(--warning); border-radius: 50% 50% 0 0; position: absolute; top: 0; left: -50px; animation: bindSubstrate 3s infinite; }
+        @keyframes bindSubstrate {
+            0% { left: -60px; top: 0; }
+            40% { left: 25px; top: 0; background: var(--warning); } /* Bind */
+            60% { left: 25px; top: 0; background: var(--accent); } /* Catalysis */
+            100% { left: 120px; top: 20px; background: var(--accent); } /* Release Product */
+        }
+
+        /* 2. Animasi Glikolisis Flow */
+        .pathway-flow { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .metabolite { padding: 8px 16px; background: white; border: 2px solid var(--secondary); border-radius: 20px; font-weight: bold; font-size: 0.9rem; position: relative; z-index: 2; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .dark-mode .metabolite { background: #333; color: white; border-color: var(--secondary); }
+        .arrow-anim { font-size: 1.5rem; color: var(--accent); animation: pulseArrow 1.5s infinite; }
+        @keyframes pulseArrow { 0% { transform: scale(1); opacity:0.5; } 50% { transform: scale(1.2); opacity:1; } 100% { transform: scale(1); opacity:0.5; } }
+
+        /* 3. Animasi Siklus Krebs (Berputar) */
+        .cycle-wrapper { position: relative; width: 250px; height: 250px; margin: 0 auto; border: 3px dashed var(--primary); border-radius: 50%; animation: spin 20s linear infinite; }
+        .cycle-node { position: absolute; width: 60px; height: 60px; background: var(--secondary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: bold; text-align: center; }
+        .cn1 { top: -30px; left: 95px; } .cn2 { top: 95px; right: -30px; } .cn3 { bottom: -30px; left: 95px; } .cn4 { top: 95px; left: -30px; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* 4. Animasi Membran & Transport */
+        .membrane-section { height: 15px; background: #adb5bd; width: 100%; border-radius: 10px; margin: 40px 0; position: relative; }
+        .transporter { width: 40px; height: 60px; background: var(--primary); border-radius: 8px; position: absolute; top: -22px; left: 45%; z-index: 2; }
+        .molecule-dot { width: 12px; height: 12px; background: var(--danger); border-radius: 50%; position: absolute; animation: transportMove 3s infinite; }
+        @keyframes transportMove {
+            0% { top: -40px; left: 48%; }
+            40% { top: -10px; left: 48%; }
+            60% { top: 10px; left: 48%; }
+            100% { top: 50px; left: 48%; opacity: 0; }
+        }
+
+        /* 5. Animasi DNA */
+        .dna-container { display: flex; justify-content: center; gap: 5px; height: 80px; align-items: center; }
+        .base-pair { width: 8px; height: 40px; background: linear-gradient(to bottom, #007bff 50%, #dc3545 50%); border-radius: 4px; animation: dnaWave 1.5s infinite ease-in-out; }
+        @keyframes dnaWave { 0%, 100% { height: 30px; transform: translateY(0); } 50% { height: 70px; transform: translateY(0); } }
+
+        /* QUIZ */
+        .quiz-container { background: var(--bg-card); padding: 2rem; border-radius: 16px; border: 1px solid rgba(0,0,0,0.1); margin-top: 3rem; }
+        .quiz-card { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px dashed #ccc; }
+        .option-btn { display: block; width: 100%; padding: 1rem; margin: 0.5rem 0; border: 2px solid #e9ecef; border-radius: 8px; background: transparent; text-align: left; cursor: pointer; color: var(--text-main); font-size: 1rem; transition: 0.2s; }
+        .option-btn:hover { border-color: var(--primary); background: rgba(0,86,179,0.05); }
+        .option-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .option-btn.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .explanation { display: none; background: #e2e6ea; padding: 1rem; border-radius: 8px; margin-top: 10px; border-left: 4px solid var(--primary); }
+        .dark-mode .explanation { background: #2c3e50; }
+
+        /* UTILS */
+        .btn-theme { position: fixed; bottom: 20px; right: 20px; width: 50px; height: 50px; border-radius: 50%; border: none; background: var(--text-main); color: var(--bg-body); font-size: 1.5rem; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 100; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-layout { grid-template-columns: 1fr; }
+            .sidebar { display: none; } 
+            .content-wrapper { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<button class="btn-theme" onclick="toggleTheme()">🌓</button>
+
+<div class="app-layout">
+    <nav class="sidebar">
+        <div class="logo-area">
+            <div class="logo-text">🧬 BioChem Ultimate</div>
+        </div>
+        <div id="nav-container">
+            <!-- Nav Items Injected JS -->
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div id="content-display">
+            <!-- Content Injected JS -->
+        </div>
+    </main>
+</div>
+
+<script>
+    const chapters = [
+        {
+            id: 1,
+            title: "Pengantar Bioenergetika",
+            content: `
+                <h1>Bab 1: Pengantar Bioenergetika dan Metabolisme</h1>
+                
+                <div class="visual-container">
+                    <h3>Visualisasi Katalisis Enzim</h3>
+                    <p>Enzim menurunkan energi aktivasi dengan menstabilkan keadaan transisi.</p>
+                    <div class="enzyme-demo">
+                        <div class="enzyme"></div>
+                        <div class="substrate"></div>
+                    </div>
+                    <p style="font-size:0.8rem; margin-top:10px;">Substrat (Kuning) masuk ke Sisi Aktif Enzim (Biru) ➡ Produk (Hijau) dilepaskan.</p>
+                </div>
+
+                <h2>1. Konsep Energi dalam Biologi</h2>
+                <p>Organisme hidup bukanlah sistem statis, melainkan sistem yang sangat dinamis dan teratur. Untuk mempertahankan struktur kompleks ini, melakukan sintesis molekul, transport aktif, dan gerakan mekanik, organisme mutlak membutuhkan input energi.</p>
+                <div class="concept-box">
+                    <strong>Hukum Termodinamika dalam Sel:</strong>
+                    <ul>
+                        <li><strong>Sistem Terbuka:</strong> Sel terus-menerus menukar materi dan energi dengan lingkungannya. Tidak pernah mencapai kesetimbangan total (equilibrium) selama masih hidup, melainkan berada dalam kondisi tunak (<em>steady state</em>).</li>
+                        <li><strong>Transduksi Energi:</strong> Sel mengubah energi kimia (dari ikatan molekul makanan) menjadi bentuk lain seperti energi mekanik (otot), panas (suhu tubuh), dan gradien ion (saraf).</li>
+                    </ul>
+                </div>
+
+                <h2>2. ATP dan Senyawa Berenergi Tinggi</h2>
+                <p>Adenosin Trifosfat (ATP) adalah mata uang energi universal. Energi bebas yang besar tersimpan dalam ikatan <strong>fosfoanhidrida</strong> antara gugus fosfat beta dan gamma.</p>
+                <ul>
+                    <li><strong>Mekanisme Kopling:</strong> Reaksi yang membutuhkan energi (endergonik, ΔG > 0) tidak bisa berjalan sendiri. Sel "memasangkannya" dengan hidrolisis ATP (eksergonik, ΔG < 0) sehingga total ΔG menjadi negatif (spontan).</li>
+                    <li><strong>Donor Lain:</strong> Selain ATP, sel menggunakan Fosfoenolpiruvat (PEP), 1,3-Bisfosfogliserat (1,3-BPG), dan Fosfokreatin sebagai donor fosfat berpotensi tinggi.</li>
+                </ul>
+
+                <h2>3. Termodinamika Reaksi Biokimia</h2>
+                <p>Arah reaksi ditentukan oleh perubahan Energi Bebas Gibbs (ΔG). ΔG°' (standar biologis) dihitung pada pH 7.0.</p>
+                <ul>
+                    <li><strong>ΔG < 0 (Eksergonik):</strong> Reaksi spontan, melepaskan energi (Contoh: Glikolisis).</li>
+                    <li><strong>ΔG > 0 (Endergonik):</strong> Reaksi tidak spontan, membutuhkan input energi (Contoh: Sintesis Protein).</li>
+                </ul>
+
+                <h2>4. Enzim dan Katalisis</h2>
+                <p>Termodinamika memberi tahu <em>apakah</em> reaksi bisa terjadi, Enzim menentukan <em>seberapa cepat</em> reaksi itu terjadi.</p>
+                <ul>
+                    <li><strong>Fungsi:</strong> Menurunkan Energi Aktivasi (ΔG‡) dengan menstabilkan keadaan transisi substrat.</li>
+                    <li><strong>Mekanisme:</strong> Katalisis asam-basa (transfer proton), katalisis kovalen (ikatan sementara), dan katalisis ion logam.</li>
+                    <li><strong>Regulasi:</strong>
+                        <ul>
+                            <li><em>Inhibitor Kompetitif:</em> Mirip substrat, berebut sisi aktif.</li>
+                            <li><em>Inhibitor Non-kompetitif:</em> Mengikat sisi alosterik, merusak bentuk enzim.</li>
+                            <li><em>Modifikasi Kovalen:</em> Fosforilasi enzim untuk mengaktifkan/menonaktifkan.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h2>5. Jalur Metabolik dan Regulasi</h2>
+                <p>Metabolisme adalah jejaring raksasa. Regulasi diperlukan agar sel tidak boros.</p>
+                <ul>
+                    <li><strong>Kontrol Alosterik:</strong> Produk akhir menghambat enzim pertama (Feedback Inhibition).</li>
+                    <li><strong>Kontrol Hormonal:</strong> Insulin (kenyang), Glukagon (lapar), dan Epinefrin (stress) mengatur jalur secara global.</li>
+                </ul>
+            `,
+            questions: [
+                { q: "Reaksi yang melepaskan energi bebas (ΔG negatif) disebut...", options: ["Endergonik", "Eksergonik", "Isotermis", "Adiabatik"], answer: 1, exp: "Eksergonik berarti melepaskan energi bebas dan berlangsung spontan." },
+                { q: "Hukum Termodinamika I menyatakan bahwa:", options: ["Entropi selalu meningkat", "Energi tidak dapat diciptakan/dimusnahkan", "Reaksi spontan melepas panas", "Suhu nol mutlak"], answer: 1, exp: "Energi hanya dapat berubah bentuk, jumlah totalnya tetap." },
+                { q: "Senyawa fosfat berenergi tinggi dengan ΔG hidrolisis tertinggi adalah:", options: ["ATP", "Glukosa-6-P", "PEP (Fosfoenolpiruvat)", "AMP"], answer: 2, exp: "PEP memiliki energi hidrolisis -61.9 kJ/mol, mampu memfosforilasi ADP jadi ATP." },
+                { q: "Strategi sel menjalankan reaksi endergonik adalah:", options: ["Meningkatkan suhu", "Kopling dengan hidrolisis ATP", "Menurunkan tekanan", "Tanpa enzim"], answer: 1, exp: "Reaksi endergonik dipasangkan dengan reaksi eksergonik (ATP) agar total ΔG negatif." },
+                { q: "Enzim mempercepat reaksi dengan cara:", options: ["Mengubah ΔG", "Menurunkan energi aktivasi", "Meningkatkan suhu", "Menggeser Keq"], answer: 1, exp: "Enzim mempermudah pembentukan transition state." },
+                { q: "Makhluk hidup adalah sistem:", options: ["Tertutup", "Terisolasi", "Terbuka", "Statis"], answer: 2, exp: "Terjadi pertukaran materi dan energi dengan lingkungan." },
+                { q: "Entropi adalah ukuran dari:", options: ["Energi total", "Ketidakteraturan", "Panas", "Kecepatan"], answer: 1, exp: "Derajat keacakan sistem." },
+                { q: "Inhibitor kompetitif bekerja dengan:", options: ["Merusak enzim", "Mengikat sisi alosterik", "Bersaing di sisi aktif", "Mengubah pH"], answer: 2, exp: "Strukturnya mirip substrat." },
+                { q: "Jika Keq > 1, maka ΔG° bernilai:", options: ["Positif", "Negatif", "Nol", "Tak terhingga"], answer: 1, exp: "Reaksi spontan ke arah produk." },
+                { q: "Sumber energi utama kontraksi otot cepat:", options: ["Lemak", "Fosfokreatin", "Protein", "Glikogen"], answer: 1, exp: "Sistem fosfagen (ATP-PC)." },
+                { q: "Oksidasi glukosa menjadi CO2 adalah jalur:", options: ["Anabolik", "Katabolik", "Amfibolik", "Divergen"], answer: 1, exp: "Pemecahan molekul kompleks." },
+                { q: "Anabolisme bersifat:", options: ["Eksergonik", "Endergonik", "Spontan", "Menghasilkan ATP"], answer: 1, exp: "Membutuhkan input energi." },
+                { q: "Ikatan energi tinggi pada ATP adalah:", options: ["Glikosidik", "Fosfoanhidrida", "Ester", "Hidrogen"], answer: 1, exp: "Antara gugus fosfat." },
+                { q: "Kondisi sel hidup adalah:", options: ["Kesetimbangan", "Steady State (Tunak)", "Statis", "Tertutup"], answer: 1, exp: "Input = Output secara dinamis." },
+                { q: "Peran Mg2+ pada ATP:", options: ["Substrat", "Stabilisasi muatan", "Inhibitor", "Katalis"], answer: 1, exp: "Menetralkan muatan negatif fosfat." },
+                { q: "Satuan energi bebas Gibbs:", options: ["Joule/mol", "Volt", "Newton", "Watt"], answer: 0, exp: "Energi per mol." },
+                { q: "Regulasi alosterik biasanya pada:", options: ["Akhir jalur", "Tengah jalur", "Awal jalur (rate-limiting)", "Acak"], answer: 2, exp: "Feedback inhibition." },
+                { q: "Organisme Kemoheterotrof:", options: ["Energi cahaya", "Energi kimia & karbon organik", "Karbon CO2", "Fotosintesis"], answer: 1, exp: "Contoh: Hewan." },
+                { q: "Fungsi NAD+:", options: ["Bawa fosfat", "Pembawa elektron", "Bawa asetil", "Struktural"], answer: 1, exp: "Koenzim redoks." },
+                { q: "Transduksi energi mitokondria melibatkan:", options: ["Aliran elektron & proton", "Fusi nuklir", "Hidrolisis lemak", "Sintesis DNA"], answer: 0, exp: "Kemiosmosis." }
+            ]
+        },
+        {
+            id: 2,
+            title: "Metabolisme Karbohidrat",
+            content: `
+                <h1>Bab 2: Metabolisme Karbohidrat</h1>
+                
+                <div class="visual-container">
+                    <h3>Alur Glikolisis (Sitosol)</h3>
+                    <div class="pathway-flow">
+                        <div class="metabolite">Glukosa</div> <span class="arrow-anim">➡</span>
+                        <div class="metabolite">G6P</div> <span class="arrow-anim">➡</span>
+                        <div class="metabolite" style="border-color:red;">F-1,6-BP</div> <span class="arrow-anim">➡</span>
+                        <div class="metabolite">PEP</div> <span class="arrow-anim">➡</span>
+                        <div class="metabolite" style="background:var(--accent); color:white;">Piruvat</div>
+                    </div>
+                    <p style="margin-top:10px;">Enzim Kunci: <strong>PFK-1</strong> (Titik Kontrol Utama)</p>
+                </div>
+
+                <h2>1. Digesti dan Absorbsi</h2>
+                <p>Karbohidrat kompleks (amilum) dipecah oleh amilase ludah dan pankreas. Di usus halus, enzim disakaridase (maltase, sukrase, laktase) menghasilkan monosakarida. Glukosa diserap sel usus melalui transport aktif SGLT1 dan masuk darah lewat GLUT2.</p>
+
+                <h2>2. Glikolisis</h2>
+                <p>Pemecahan 1 Glukosa menjadi 2 Piruvat. Terjadi di sitosol. Terdiri dari:</p>
+                <ul>
+                    <li><strong>Fase Investasi:</strong> Memakai 2 ATP. Glukosa difosforilasi. Enzim kunci: <em>Hexokinase</em> dan <em>Phosphofructokinase-1 (PFK-1)</em>. PFK-1 adalah enzim regulator terpenting (dihambat ATP tinggi, dipacu AMP).</li>
+                    <li><strong>Fase Payoff:</strong> Menghasilkan 4 ATP dan 2 NADH. Enzim kunci: <em>Piruvat Kinase</em>.</li>
+                    <li><strong>Hasil Bersih:</strong> 2 ATP, 2 NADH, 2 Piruvat.</li>
+                </ul>
+
+                <h2>3. Dekarboksilasi Oksidatif</h2>
+                <p>Piruvat masuk mitokondria dan diubah menjadi <strong>Asetil-CoA</strong> oleh Kompleks Piruvat Dehidrogenase (PDH). Reaksi ini irreversibel dan menghasilkan NADH + CO₂.</p>
+
+                <h2>4. Siklus Krebs (TCA Cycle)</h2>
+                <p>Pusat oksidasi bahan bakar di matriks mitokondria. Asetil-CoA (2C) bergabung dengan Oksaloasetat (4C) membentuk Sitrat (6C). Siklus ini melepas 2 CO₂ dan menghasilkan energi tinggi: 3 NADH, 1 FADH₂, dan 1 GTP per putaran.</p>
+
+                <h2>5. Rantai Transpor Elektron (ETC)</h2>
+                <p>NADH dan FADH₂ mendonorkan elektron ke protein kompleks di membran dalam mitokondria. Aliran elektron memompa proton (H⁺) keluar, menciptakan gradien. <strong>ATP Synthase</strong> menggunakan gaya gerak proton ini untuk mensintesis ATP (Fosforilasi Oksidatif).</p>
+
+                <h2>6. Glukoneogenesis</h2>
+                <p>Saat puasa, otak butuh glukosa tapi glikogen habis. Hati membuat glukosa baru dari Laktat, Gliserol, dan Asam Amino (Alanin). Glukoneogenesis membalikkan glikolisis menggunakan enzim bypass khusus: <em>Piruvat Karboksilase</em>, <em>PEPCK</em>, <em>FBPase-1</em>, dan <em>G6Pase</em>.</p>
+
+                <h2>7. Glikogen</h2>
+                <ul>
+                    <li><strong>Glikogenesis:</strong> Pembentukan glikogen (simpanan energi) saat kenyang (Insulin). Enzim: Glikogen Sintase.</li>
+                    <li><strong>Glikogenolisis:</strong> Pemecahan glikogen saat lapar/stress (Glukagon/Epinefrin). Enzim: Glikogen Fosforilase.</li>
+                </ul>
+            `,
+            questions: [
+                { q: "Enzim kunci regulasi glikolisis:", options: ["Hexokinase", "PFK-1", "Enolase", "Aldolase"], answer: 1, exp: "Fosfofruktokinase-1 adalah pacemaker glikolisis." },
+                { q: "Produk akhir glikolisis aerob:", options: ["Laktat", "Etanol", "Piruvat", "Asetil-CoA"], answer: 2, exp: "Glukosa pecah jadi 2 piruvat." },
+                { q: "Hasil bersih ATP glikolisis:", options: ["2", "4", "36", "38"], answer: 0, exp: "4 dihasilkan - 2 dipakai = 2." },
+                { q: "Lokasi Siklus Krebs:", options: ["Sitosol", "Matriks Mitokondria", "Membran", "Ribosom"], answer: 1, exp: "Enzimnya ada di matriks." },
+                { q: "Fungsi Glikogenolisis:", options: ["Buat glikogen", "Pecah glikogen jadi glukosa", "Buat lemak", "Buat protein"], answer: 1, exp: "Mobilisasi cadangan gula." },
+                { q: "Hormon pemicu Glukoneogenesis:", options: ["Insulin", "Glukagon", "Asetilkolin", "Estrogen"], answer: 1, exp: "Sinyal lapar memacu pembuatan gula." },
+                { q: "Enzim bypass glukoneogenesis:", options: ["PFK-1", "FBPase-1", "Heksokinase", "Piruvat Kinase"], answer: 1, exp: "Membalikkan langkah PFK-1." },
+                { q: "Siklus Cori menghubungkan:", options: ["Otot & Hati", "Ginjal & Otak", "Paru & Darah", "Usus & Hati"], answer: 0, exp: "Daur ulang laktat otot di hati." },
+                { q: "Total ATP oksidasi glukosa:", options: ["2", "30-32", "100", "4"], answer: 1, exp: "Respirasi aerob sempurna." },
+                { q: "Defisiensi G6PD menyebabkan:", options: ["Diabetes", "Anemia hemolitik", "Gagal ginjal", "Obesitas"], answer: 1, exp: "Kurang NADPH, sel darah merah pecah." },
+                { q: "Fungsi G6Pase di hati:", options: ["Fosforilasi", "Lepas glukosa ke darah", "Simpan gula", "Pecah lemak"], answer: 1, exp: "Hati sebagai glukostat tubuh." },
+                { q: "Akseptor elektron terakhir ETC:", options: ["NAD+", "Oksigen", "Air", "Sitokrom"], answer: 1, exp: "Oksigen jadi air." },
+                { q: "Prekursor glukoneogenesis, KECUALI:", options: ["Laktat", "Gliserol", "Alanin", "Asam Lemak"], answer: 3, exp: "Asam lemak jadi Asetil-CoA (buntu)." },
+                { q: "Enzim pemutus cabang glikogen:", options: ["Debranching enzyme", "Sintase", "Ligase", "Kinase"], answer: 0, exp: "Memutus ikatan alpha-1,6." },
+                { q: "Fungsi Pentosa Fosfat:", options: ["Energi", "NADPH & Ribosa", "Lemak", "Protein"], answer: 1, exp: "Biosintesis." },
+                { q: "Fosforilasi tingkat substrat di Krebs menghasilkan:", options: ["ATP/GTP", "NADH", "FADH2", "CO2"], answer: 0, exp: "Suksinil-CoA jadi Suksinat." },
+                { q: "Piruvat ke Laktat di otot bertujuan:", options: ["Energi", "Regenerasi NAD+", "Buat CO2", "Simpan"], answer: 1, exp: "Agar glikolisis lanjut." },
+                { q: "Regulator positif PFK-1:", options: ["ATP", "Sitrat", "Fruktosa-2,6-BP", "H+"], answer: 2, exp: "Aktivator terkuat." },
+                { q: "Enzim pengubah Piruvat ke Asetil-CoA:", options: ["PDH Kompleks", "Kinase", "Karbonilase", "Isomerase"], answer: 0, exp: "Dekarboksilasi oksidatif." },
+                { q: "Produk fermentasi ragi:", options: ["Laktat", "Etanol & CO2", "Asetil-CoA", "Sitrat"], answer: 1, exp: "Alkohol." }
+            ]
+        },
+        {
+            id: 3,
+            title: "Metabolisme Lipid",
+            content: `
+                <h1>Bab 3: Metabolisme Lipid</h1>
+                
+                <div class="visual-container">
+                    <h3>Transport Karnitin (Shuttle)</h3>
+                    <div class="membrane-section">
+                        <div class="transporter"></div>
+                        <div class="molecule-dot"></div>
+                    </div>
+                    <p>Asam Lemak Rantai Panjang tidak bisa masuk mitokondria sendirian. Mereka butuh "tiket" bernama <strong>Karnitin</strong> untuk menembus membran.</p>
+                </div>
+
+                <h2>1. Digesti dan Transport</h2>
+                <p>Lipid diemulsifikasi oleh garam empedu (seperti deterjen). Lipase pankreas memecahnya. Lipid diangkut dalam darah sebagai lipoprotein:</p>
+                <ul>
+                    <li><strong>Kilomikron:</strong> Membawa lemak makanan dari usus.</li>
+                    <li><strong>VLDL/LDL:</strong> Membawa lemak dari hati ke jaringan.</li>
+                    <li><strong>HDL:</strong> Membawa kolesterol dari jaringan balik ke hati (Reverse transport).</li>
+                </ul>
+
+                <h2>2. Beta-Oksidasi</h2>
+                <p>Pemecahan asam lemak di <strong>Matriks Mitokondria</strong>. Siklus 4 langkah (Oksidasi-Hidrasi-Oksidasi-Tiolisis) memotong 2 karbon setiap putaran.</p>
+                <div class="concept-box">
+                    <strong>Hasil:</strong> 1 Asetil-CoA, 1 NADH, 1 FADH₂ per putaran. Asetil-CoA masuk Krebs untuk energi maksimal (9 kkal/g).
+                </div>
+
+                <h2>3. Ketogenesis</h2>
+                <p>Saat puasa atau diabetes, glukosa sel rendah ➔ Oksaloasetat dipakai glukoneogenesis ➔ Siklus Krebs macet. Asetil-CoA dari lemak menumpuk dan diubah hati menjadi <strong>Badan Keton</strong> (Aseton, Asetoasetat, Beta-hidroksibutirat). Ini bahan bakar darurat otak.</p>
+
+                <h2>4. Sintesis Asam Lemak</h2>
+                <p>Terjadi di <strong>Sitosol</strong> saat energi berlebih. Asetil-CoA diubah menjadi <strong>Malonyl-CoA</strong> oleh enzim kunci <em>Acetyl-CoA Carboxylase (ACC)</em>. Enzim <em>Fatty Acid Synthase (FAS)</em> kemudian menyusun rantai lemak menggunakan NADPH.</p>
+
+                <h2>5. Regulasi</h2>
+                <ul>
+                    <li><strong>Insulin:</strong> Memacu sintesis lemak (mengaktifkan ACC).</li>
+                    <li><strong>Glukagon/Epinefrin:</strong> Memacu pemecahan lemak (Lipolisis) dengan mengaktifkan enzim <em>Hormone-Sensitive Lipase (HSL)</em>.</li>
+                </ul>
+            `,
+            questions: [
+                { q: "Lokasi Beta-Oksidasi:", options: ["Sitosol", "Matriks Mitokondria", "Ribosom", "Inti"], answer: 1, exp: "Oksidasi butuh mitokondria." },
+                { q: "Pengangkut asam lemak ke mitokondria:", options: ["Albumin", "Karnitin", "Sitrat", "Malat"], answer: 1, exp: "Karnitin shuttle." },
+                { q: "Hasil tiap putaran beta-oksidasi:", options: ["1 Malonil-CoA", "1 Asetil-CoA, NADH, FADH2", "Piruvat", "CO2"], answer: 1, exp: "Potong 2 karbon + energi." },
+                { q: "Organ pembuat badan keton:", options: ["Otot", "Otak", "Hati", "Ginjal"], answer: 2, exp: "Hati melakukan ketogenesis." },
+                { q: "Enzim kunci sintesis lemak:", options: ["ACC (Acetyl-CoA Carboxylase)", "FAS", "Tiolase", "Lipase"], answer: 0, exp: "Pembentukan Malonil-CoA." },
+                { q: "Kofaktor sintesis lemak:", options: ["NAD+", "FAD", "NADPH", "ATP"], answer: 2, exp: "Donor elektron reduktif." },
+                { q: "Hormon pemicu lipolisis:", options: ["Insulin", "Glukagon", "Asetilkolin", "Estrogen"], answer: 1, exp: "Aktifkan HSL." },
+                { q: "Prekursor kolesterol:", options: ["Glukosa", "Asetil-CoA", "Protein", "Gliserol"], answer: 1, exp: "Semua karbon dari asetat." },
+                { q: "Lipoprotein pengangkut kolesterol 'bersih':", options: ["Chylomicron", "LDL", "HDL", "VLDL"], answer: 2, exp: "Balik ke hati." },
+                { q: "Enzim pencerna lemak usus:", options: ["Lipase Pankreas", "Pepsin", "Amilase", "Maltase"], answer: 0, exp: "Hidrolisis trigliserida." },
+                { q: "Sisa oksidasi asam lemak ganjil:", options: ["Asetil-CoA", "Propionil-CoA", "Laktat", "Keton"], answer: 1, exp: "3 karbon sisa." },
+                { q: "Malonil-CoA menghambat:", options: ["CAT I", "ACC", "FAS", "Tiolase"], answer: 0, exp: "Cegah futile cycle." },
+                { q: "Badan keton terdiri dari:", options: ["Aseton, Asetoasetat", "Piruvat", "Gliserol", "Lemak"], answer: 0, exp: "Produk ketogenesis." },
+                { q: "Lokasi sintesis lemak:", options: ["Mitokondria", "Sitosol", "Lisosom", "Inti"], answer: 1, exp: "Sitoplasma." },
+                { q: "Asam lemak esensial:", options: ["Palmitat", "Linoleat & Linolenat", "Oleat", "Stearat"], answer: 1, exp: "Omega-3 dan 6." },
+                { q: "Biaya aktivasi asam lemak:", options: ["1 ATP", "2 ATP (setara)", "3 ATP", "4 ATP"], answer: 1, exp: "ATP jadi AMP." },
+                { q: "Fungsi garam empedu:", options: ["Hidrolisis", "Emulsifikasi", "Transpor", "Sintesis"], answer: 1, exp: "Pecah droplet lemak." },
+                { q: "Statin menghambat:", options: ["HMG-CoA Reduktase", "HMG-CoA Sintase", "ACC", "Tiolase"], answer: 0, exp: "Sintesis kolesterol." },
+                { q: "Asam lemak jenuh:", options: ["Ikatan rangkap", "Tanpa rangkap", "Cair", "Rusak"], answer: 1, exp: "Penuh hidrogen." },
+                { q: "Fungsi Kilomikron:", options: ["Lemak hati", "Lemak makanan (usus)", "Protein", "Gula"], answer: 1, exp: "Lemak eksogen." }
+            ]
+        },
+        {
+            id: 4,
+            title: "Metabolisme Protein",
+            content: `
+                <h1>Bab 4: Metabolisme Protein</h1>
+                
+                <div class="visual-container">
+                    <h3>Siklus Urea (Hati)</h3>
+                    <div class="cycle-wrapper" style="width:200px; height:200px;">
+                        <div class="cycle-node cn1">Ornitin</div>
+                        <div class="cycle-node cn2">Sitrulin</div>
+                        <div class="cycle-node cn3">Arginin</div>
+                        <div class="cycle-node cn4">Urea</div>
+                    </div>
+                    <p style="margin-top:20px;">Mengubah Amonia (Toksik) ➡ Urea (Aman).</p>
+                </div>
+
+                <h2>1. Katabolisme Asam Amino</h2>
+                <p>Protein tidak disimpan. Asam amino berlebih harus dipecah. Gugus amino dipisahkan, kerangka karbon jadi energi.</p>
+
+                <h2>2. Transaminasi dan Deaminasi</h2>
+                <ul>
+                    <li><strong>Transaminasi:</strong> Gugus amino dipindah ke α-ketoglutarat membentuk Glutamat. Enzim: Transaminase (ALT/AST). Kofaktor: Vitamin B6 (PLP).</li>
+                    <li><strong>Deaminasi Oksidatif:</strong> Glutamat melepaskan amonia (NH₄⁺) di hati oleh enzim Glutamat Dehidrogenase (GDH).</li>
+                </ul>
+
+                <h2>3. Siklus Urea</h2>
+                <p>Terjadi di Hati. Amonia yang toksik diubah menjadi Urea melalui 5 langkah enzimatik. Siklus ini mengonsumsi 3 ATP tetapi vital untuk mencegah keracunan otak (hiperamonemia).</p>
+
+                <h2>4. Transport Nitrogen</h2>
+                <p>Jaringan lain mengirim nitrogen ke hati menggunakan <strong>Glutamin</strong> (dari otak/jaringan lain) dan <strong>Alanin</strong> (dari otot).</p>
+
+                <h2>5. Nasib Kerangka Karbon</h2>
+                <ul>
+                    <li><strong>Glukogenik:</strong> Diubah jadi Piruvat/Krebs ➔ Glukosa.</li>
+                    <li><strong>Ketogenik:</strong> Diubah jadi Asetil-CoA ➔ Lemak/Keton.</li>
+                </ul>
+            `,
+            questions: [
+                { q: "Pemindahan gugus amino disebut:", options: ["Deaminasi", "Transaminasi", "Dekarboksilasi", "Transkripsi"], answer: 1, exp: "Aminotransferase." },
+                { q: "Kofaktor transaminase:", options: ["NAD", "FAD", "PLP (Vit B6)", "TPP"], answer: 2, exp: "Piridoksal Fosfat." },
+                { q: "Lokasi Siklus Urea:", options: ["Ginjal", "Hati", "Otot", "Usus"], answer: 1, exp: "Detoksifikasi amonia." },
+                { q: "Limbah nitrogen manusia:", options: ["Amonia", "Asam Urat", "Urea", "Kreatinin"], answer: 2, exp: "Ureotelik." },
+                { q: "Penanda degradasi protein:", options: ["Ubiquitin", "Insulin", "Heme", "Glukagon"], answer: 0, exp: "Ke proteasome." },
+                { q: "Asam amino murni ketogenik:", options: ["Alanin", "Leusin & Lisin", "Valin", "Glutamat"], answer: 1, exp: "Hanya jadi Asetil-CoA." },
+                { q: "Enzim pelepas amonia:", options: ["Transaminase", "Glutamat Dehidrogenase", "Ligase", "Sintase"], answer: 1, exp: "Deaminasi oksidatif." },
+                { q: "Asam amino glukogenik jadi:", options: ["Keton", "Glukosa", "Lemak", "Urea"], answer: 1, exp: "Glukoneogenesis." },
+                { q: "Pembawa amonia darah:", options: ["Glutamin", "Lisin", "Metionin", "Triptofan"], answer: 0, exp: "Non-toksik." },
+                { q: "Penghubung Urea & Krebs:", options: ["Fumarat", "Sitrat", "Laktat", "Asetil-CoA"], answer: 0, exp: "Krebs bicycle." },
+                { q: "Enzim regulator Urea:", options: ["Arginase", "CPS-I", "Ligase", "Transaminase"], answer: 1, exp: "Karbamoil Fosfat Sintetase I." },
+                { q: "Protein Turnover:", options: ["Rotasi", "Sintesis & degradasi", "Denaturasi", "Mutasi"], answer: 1, exp: "Dinamis." },
+                { q: "Enzim pepsin di:", options: ["Mulut", "Lambung", "Usus", "Hati"], answer: 1, exp: "pH asam." },
+                { q: "Asam amino esensial:", options: ["Buatan tubuh", "Dari makanan", "Sisa", "Energi"], answer: 1, exp: "Tubuh tak bisa buat." },
+                { q: "Hiperamonemia merusak:", options: ["Hati", "Ginjal", "Otak", "Jantung"], answer: 2, exp: "Saraf pusat." },
+                { q: "Siklus Glukosa-Alanin:", options: ["Otot ke Hati", "Hati ke Ginjal", "Otak ke Darah", "Usus ke Hati"], answer: 0, exp: "Alanin bawa N." },
+                { q: "Lisosom mendegradasi dengan:", options: ["Protease (Cathepsin)", "Lipase", "Amilase", "Nuklease"], answer: 0, exp: "Enzim asam." },
+                { q: "Sumber N urea:", options: ["NH4 & Aspartat", "Glutamat", "Alanin", "Udara"], answer: 0, exp: "Dua sumber." },
+                { q: "PKU gangguan enzim:", options: ["Fenilalanin Hidroksilase", "Tirosinase", "Amilase", "Lipase"], answer: 0, exp: "Gagal metabolisme Phe." },
+                { q: "Fiksasi Nitrogen:", options: ["Manusia", "Tumbuhan", "Bakteri", "Hewan"], answer: 2, exp: "Rhizobium." }
+            ]
+        },
+        {
+            id: 5,
+            title: "Integrasi Metabolisme",
+            content: `
+                <h1>Bab 5: Integrasi Metabolisme</h1>
+                
+                <h2>1. Regulasi Hormon</h2>
+                <ul>
+                    <li><strong>Insulin (Kenyang):</strong> Menurunkan glukosa darah ➔ Merangsang glikolisis, glikogenesis, lipogenesis (Anabolik).</li>
+                    <li><strong>Glukagon & Epinefrin (Lapar/Stress):</strong> Meningkatkan glukosa darah ➔ Merangsang glikogenolisis, glukoneogenesis, lipolisis (Katabolik).</li>
+                </ul>
+
+                <h2>2. Keadaan Kenyang (Fed State)</h2>
+                <p>Bahan bakar utama: Glukosa. Hati menyimpan glikogen dan mengubah kelebihan kalori menjadi lemak (VLDL) untuk dikirim ke adiposa.</p>
+
+                <h2>3. Keadaan Puasa (Fasting)</h2>
+                <p>Glukosa turun. Hati memecah glikogen. Saat glikogen habis, hati melakukan glukoneogenesis dari Laktat, Alanin, dan Gliserol. Adiposa melepas asam lemak.</p>
+
+                <h2>4. Kelaparan (Starvation)</h2>
+                <p>Untuk menghemat protein otot, otak beradaptasi menggunakan <strong>Badan Keton</strong> sebagai energi utama menggantikan glukosa.</p>
+
+                <h2>5. Distribusi Energi Organ</h2>
+                <ul>
+                    <li><strong>Hati:</strong> Pusat metabolisme, menjaga kadar gula darah.</li>
+                    <li><strong>Otak:</strong> Sangat boros glukosa, tidak punya cadangan.</li>
+                    <li><strong>Otot:</strong> Bisa pakai glukosa/lemak. Simpan glikogen untuk diri sendiri.</li>
+                    <li><strong>Adiposa:</strong> Gudang lemak raksasa.</li>
+                </ul>
+            `,
+            questions: [
+                { q: "Hormon saat kenyang:", options: ["Glukagon", "Insulin", "Adrenalin", "Kortisol"], answer: 1, exp: "Simpan energi." },
+                { q: "Organ pengguna glukosa utama:", options: ["Hati", "Otot", "Otak", "Jantung"], answer: 2, exp: "Wajib glukosa." },
+                { q: "Energi otak saat starvation:", options: ["Lemak", "Badan Keton", "Protein", "Laktat"], answer: 1, exp: "Adaptasi hemat protein." },
+                { q: "Efek Glukagon ke lemak:", options: ["Simpan", "Lipolisis", "Diam", "Buat protein"], answer: 1, exp: "Pecah lemak." },
+                { q: "Siklus Cori:", options: ["Otot & Hati", "Otak & Hati", "Ginjal & Otot", "Usus & Hati"], answer: 0, exp: "Laktat daur ulang." },
+                { q: "Hati sebagai Glukostat:", options: ["Glukokinase", "Heksokinase", "Amilase", "Pepsin"], answer: 0, exp: "Tangkap gula tinggi." },
+                { q: "Bahan bakar Jantung:", options: ["Glukosa", "Asam Lemak", "Protein", "Glikogen"], answer: 1, exp: "Aerobik." },
+                { q: "Diabetes Tipe 1:", options: ["Resistensi", "Kurang Insulin", "Lebih Insulin", "Obesitas"], answer: 1, exp: "Sel beta rusak." },
+                { q: "Hormon stress akut:", options: ["Insulin", "Epinefrin", "Tiroksin", "Leptin"], answer: 1, exp: "Adrenalin." },
+                { q: "Sumber gula awal puasa:", options: ["Makanan", "Glikogen Hati", "Lemak", "Otot"], answer: 1, exp: "Cadangan glikogen." },
+                { q: "Reseptor Insulin:", options: ["Kanal Ion", "Tirosin Kinase", "G-Protein", "Inti"], answer: 1, exp: "Mekanisme sinyal." },
+                { q: "Jaringan tak pakai lemak:", options: ["Hati", "Otot", "Otak", "Jantung"], answer: 2, exp: "Sawar otak." },
+                { q: "Metabolisme alkohol menumpuk:", options: ["NAD+", "NADH", "ATP", "FAD"], answer: 1, exp: "Ganggu glukoneogenesis." },
+                { q: "Cadangan energi terbesar:", options: ["Glikogen", "Lemak", "Protein", "Gula"], answer: 1, exp: "Adiposa." },
+                { q: "Insulin memacu:", options: ["Glikogen Sintase", "Lipase", "Fosforilase", "Glukosa-6-Pase"], answer: 0, exp: "Anabolisme." },
+                { q: "Leptin dari:", options: ["Pankreas", "Lemak", "Hati", "Otak"], answer: 1, exp: "Sinyal kenyang." },
+                { q: "Energi glukoneogenesis dari:", options: ["Oksidasi Lemak", "Gula", "Protein", "Keton"], answer: 0, exp: "Beta oksidasi." },
+                { q: "Ginjal pakai Glutamin saat asidosis:", options: ["Gula", "Amonia (Netralkan asam)", "Urea", "Lemak"], answer: 1, exp: "Buang H+." },
+                { q: "Kortisol memacu:", options: ["Pecah otot", "Sintesis protein", "Sintesis lemak", "Glikolisis"], answer: 0, exp: "Stress kronis." },
+                { q: "Transporter insulin-sensitif:", options: ["GLUT1", "GLUT2", "GLUT3", "GLUT4"], answer: 3, exp: "Otot & Lemak." }
+            ]
+        },
+        {
+            id: 6,
+            title: "Vitamin & Mineral",
+            content: `
+                <h1>Bab 6: Vitamin & Mineral</h1>
+                
+                <h2>1. Vitamin Larut Air (Koenzim)</h2>
+                <ul>
+                    <li><strong>Tiamin (B1):</strong> Menjadi TPP. Koenzim PDH. Defisiensi: Beri-beri.</li>
+                    <li><strong>Riboflavin (B2):</strong> Komponen FAD/FMN (Transfer elektron).</li>
+                    <li><strong>Niasin (B3):</strong> Komponen NAD/NADP. Defisiensi: Pellagra.</li>
+                    <li><strong>Vitamin C:</strong> Sintesis kolagen & Antioksidan. Defisiensi: Scurvy.</li>
+                </ul>
+
+                <h2>2. Vitamin Larut Lemak</h2>
+                <ul>
+                    <li><strong>A:</strong> Penglihatan (Rhodopsin).</li>
+                    <li><strong>D:</strong> Penyerapan Kalsium. Defisiensi: Rakhitis.</li>
+                    <li><strong>E:</strong> Antioksidan membran.</li>
+                    <li><strong>K:</strong> Koagulasi darah.</li>
+                </ul>
+
+                <h2>3. Mineral Esensial</h2>
+                <ul>
+                    <li><strong>Ca:</strong> Tulang, Sinyal, Otot.</li>
+                    <li><strong>Mg:</strong> Kofaktor ATP-binding.</li>
+                    <li><strong>Fe:</strong> Hemoglobin (Oksigen).</li>
+                    <li><strong>Zn:</strong> Kofaktor enzim & DNA.</li>
+                    <li><strong>I:</strong> Hormon Tiroid.</li>
+                </ul>
+            `,
+            questions: [
+                { q: "Vitamin komponen FAD:", options: ["B1", "B2", "B3", "B6"], answer: 1, exp: "Riboflavin." },
+                { q: "Defisiensi Vit C:", options: ["Beri-beri", "Scurvy", "Rabun", "Rakhitis"], answer: 1, exp: "Gusi berdarah." },
+                { q: "Vitamin larut lemak:", options: ["B, C", "A, D, E, K", "Semua", "Tidak ada"], answer: 1, exp: "Butuh lipid." },
+                { q: "Mineral Hemoglobin:", options: ["Mg", "Ca", "Fe", "Zn"], answer: 2, exp: "Besi." },
+                { q: "Pellagra karena kurang:", options: ["Tiamin", "Niasin", "B12", "Folat"], answer: 1, exp: "Kurang energi." },
+                { q: "Vitamin pembekuan darah:", options: ["A", "D", "E", "K"], answer: 3, exp: "Faktor pembeku." },
+                { q: "Fungsi Vit D:", options: ["Serap Kalsium", "Lihat", "Antioksidan", "Beku darah"], answer: 0, exp: "Tulang." },
+                { q: "Koenzim TPP:", options: ["Dekarboksilasi", "Transaminasi", "Metilasi", "Reduksi"], answer: 0, exp: "Tiamin." },
+                { q: "Fungsi Vit A:", options: ["Darah", "Penglihatan", "Tulang", "Otot"], answer: 1, exp: "Retina." },
+                { q: "Mineral kontraksi otot:", options: ["Fe", "I", "Ca", "Se"], answer: 2, exp: "Kalsium." },
+                { q: "Defisiensi Folat hamil:", options: ["Cacat saraf", "Buta", "Gondok", "Luka"], answer: 0, exp: "Spina bifida." },
+                { q: "Fungsi Vit E:", options: ["Koenzim", "Hormon", "Antioksidan", "Genetik"], answer: 2, exp: "Lindungi membran." },
+                { q: "Mineral di B12:", options: ["Fe", "Co (Kobalt)", "Cu", "Mg"], answer: 1, exp: "Kobalamin." },
+                { q: "Ion intraseluler utama:", options: ["Na", "K", "Cl", "Ca"], answer: 1, exp: "Kalium." },
+                { q: "Avidin mengikat:", options: ["Biotin", "Tiamin", "Niasin", "Folat"], answer: 0, exp: "Telur mentah." },
+                { q: "Gondok karena kurang:", options: ["Besi", "Iodium", "Zinc", "Kalsium"], answer: 1, exp: "Tiroid." },
+                { q: "Peran Zinc:", options: ["Oksigen", "Enzim & DNA", "Tulang", "Saraf"], answer: 1, exp: "Pertumbuhan." },
+                { q: "Vitamin bakteri usus:", options: ["C", "K & Biotin", "A", "D"], answer: 1, exp: "Simbiosis." },
+                { q: "Anemia pernisiosa:", options: ["Kurang Fe", "Malabsorpsi B12", "Kurang Folat", "Kurang C"], answer: 1, exp: "Faktor intrinsik." },
+                { q: "Magnesium menstabilkan:", options: ["ATP", "Membran", "Heme", "Gula"], answer: 0, exp: "Mg-ATP." }
+            ]
+        },
+        {
+            id: 7,
+            title: "Genetika & Sintesis Protein",
+            content: `
+                <h1>Bab 7: Informasi Genetik</h1>
+                
+                <div class="visual-container">
+                    <h3>Replikasi DNA</h3>
+                    <div class="dna-container">
+                        <div class="base-pair"></div><div class="base-pair" style="animation-delay:0.1s"></div>
+                        <div class="base-pair" style="animation-delay:0.2s"></div><div class="base-pair" style="animation-delay:0.3s"></div>
+                        <div class="base-pair" style="animation-delay:0.4s"></div>
+                    </div>
+                    <p>Bersifat Semi-konservatif. Enzim Helikase membuka, DNA Polimerase mensintesis.</p>
+                </div>
+
+                <h2>1. Struktur DNA & RNA</h2>
+                <p>DNA: Heliks ganda antiparalel (A-T, G-C). RNA: Untai tunggal (Urasil mengganti Timin).</p>
+
+                <h2>2. Replikasi DNA</h2>
+                <p>Terjadi sebelum pembelahan sel. Enzim: <em>Helicase</em> (buka), <em>Primase</em> (primer), <em>DNA Polymerase</em> (sintesis 5'->3'), <em>Ligase</em> (lem). Leading & Lagging strand (Okazaki).</p>
+
+                <h2>3. Transkripsi (Sintesis RNA)</h2>
+                <p>DNA ➔ mRNA oleh <em>RNA Polymerase</em>. Tahapan: Inisiasi (Promoter), Elongasi, Terminasi.</p>
+
+                <h2>4. Translasi (Sintesis Protein)</h2>
+                <p>Ribosom membaca kodon mRNA. tRNA membawa asam amino yang sesuai. <br><strong>Start:</strong> AUG. <strong>Stop:</strong> UAA, UAG, UGA.</p>
+
+                <h2>5. Mutasi & Regulasi</h2>
+                <p>Mutasi (Substitusi, Delesi, Insersi) bisa mengubah protein. Ekspresi gen diatur ketat (Operon pada bakteri, Faktor transkripsi pada manusia).</p>
+            `,
+            questions: [
+                { q: "Central Dogma:", options: ["Protein->RNA", "DNA->RNA->Protein", "RNA->DNA", "Protein->DNA"], answer: 1, exp: "Aliran info." },
+                { q: "Enzim sintesis DNA:", options: ["Helikase", "Primase", "DNA Polimerase", "Ligase"], answer: 2, exp: "Tambah nukleotida." },
+                { q: "Fragmen Okazaki di:", options: ["Leading", "Lagging strand", "Template", "Coding"], answer: 1, exp: "Sintesis putus-putus." },
+                { q: "Sintesis RNA:", options: ["Replikasi", "Transkripsi", "Translasi", "Mutasi"], answer: 1, exp: "Transkripsi." },
+                { q: "Kodon Start:", options: ["UAA", "UAG", "AUG", "UGA"], answer: 2, exp: "Metionin." },
+                { q: "Pembawa asam amino:", options: ["mRNA", "rRNA", "tRNA", "DNA"], answer: 2, exp: "Transfer RNA." },
+                { q: "Struktur DNA:", options: ["Double Helix", "Single", "Triple", "Bulat"], answer: 0, exp: "Watson Crick." },
+                { q: "Buka pilinan DNA:", options: ["Helikase", "Polimerase", "Ligase", "Topoisomerase"], answer: 0, exp: "Putus hidrogen." },
+                { q: "Bagian gen dibuang:", options: ["Ekson", "Intron", "Promotor", "Kodon"], answer: 1, exp: "Splicing." },
+                { q: "Arah sintesis DNA:", options: ["3 ke 5", "5 ke 3", "Acak", "Kanan"], answer: 1, exp: "Selalu 5' ke 3'." },
+                { q: "Tempat sintesis protein:", options: ["Nukleus", "Ribosom", "Lisosom", "Golgi"], answer: 1, exp: "Translasi." },
+                { q: "Fungsi Topoisomerase:", options: ["Sambung", "Cegah kusut", "Mulai", "Primer"], answer: 1, exp: "Hilang tegangan." },
+                { q: "Bukan stop kodon:", options: ["UAA", "UAG", "UGA", "UGG"], answer: 3, exp: "UGG = Trp." },
+                { q: "Ikatan basa DNA:", options: ["Kovalen", "Hidrogen", "Peptida", "Ionik"], answer: 1, exp: "Lemah." },
+                { q: "Transkripsi-Translasi simultan:", options: ["Eukariot", "Prokariot", "Virus", "Jamur"], answer: 1, exp: "Tak ada membran inti." },
+                { q: "Sambung celah DNA:", options: ["Ligase", "Primase", "Helikase", "Polimerase"], answer: 0, exp: "Lem." },
+                { q: "Promotor:", options: ["Protein", "DNA awal transkripsi", "Enzim", "Primer"], answer: 1, exp: "Tempat RNA Pol." },
+                { q: "Modifikasi mRNA eukariot:", options: ["Capping, Poly-A, Splicing", "Glikosilasi", "Metilasi", "Fosforilasi"], answer: 0, exp: "Maturation." },
+                { q: "Replikasi semikonservatif:", options: ["Hancur", "1 Lama 1 Baru", "Acak", "Semua baru"], answer: 1, exp: "Pewarisan." },
+                { q: "Wobble hypothesis:", options: ["Basa ke-3 fleksibel", "Ribosom goyang", "DNA putus", "Mutasi"], answer: 0, exp: "Efisiensi tRNA." }
+            ]
+        }
+    ];
+
+    // --- LOGIC ---
+    const navContainer = document.getElementById('nav-container');
+    const contentDisplay = document.getElementById('content-display');
+
+    function init() {
+        renderNav();
+        renderChapter(1);
+    }
+
+    function toggleTheme() {
+        document.body.classList.toggle('dark-mode');
+    }
+
+    function renderNav() {
+        navContainer.innerHTML = chapters.map(chap => `
+            <button class="nav-btn" onclick="renderChapter(${chap.id})" id="nav-${chap.id}">
+                <span>${chap.id}. ${chap.title}</span>
+            </button>
+        `).join('');
+    }
+
+    function renderChapter(id) {
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(`nav-${id}`)?.classList.add('active');
+
+        const chap = chapters.find(c => c.id === id);
+        
+        contentDisplay.innerHTML = `
+            <div class="content-wrapper">
+                ${chap.content}
+                
+                <div class="quiz-container">
+                    <div class="quiz-header" style="border-bottom: 2px solid var(--primary); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+                        <h2 style="margin:0; color:var(--primary); border:none;">📝 Uji Pemahaman</h2>
+                        <span>Total: ${chap.questions.length} Soal</span>
+                    </div>
+                    
+                    <div id="quiz-list">
+                        ${chap.questions.map((q, i) => `
+                            <div class="quiz-card">
+                                <p style="font-weight:bold; font-size:1.1rem;">${i + 1}. ${q.q}</p>
+                                <div id="options-${id}-${i}">
+                                    ${q.options.map((opt, optIdx) => `
+                                        <button class="option-btn" onclick="checkAnswer(this, ${optIdx}, ${q.answer}, '${id}-${i}')">
+                                            ${['A','B','C','D'][optIdx]}. ${opt}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                                <div id="expl-${id}-${i}" class="explanation">
+                                    <strong>💡 Pembahasan:</strong><br>${q.exp}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            </div>
+        `;
+        window.scrollTo(0, 0);
+    }
+
+    window.checkAnswer = function(btn, selected, correct, uniqueId) {
+        const parent = document.getElementById(`options-${uniqueId}`);
+        const feedback = document.getElementById(`expl-${uniqueId}`);
+        const buttons = parent.getElementsByClassName('option-btn');
+
+        for (let b of buttons) {
+            b.disabled = true;
+            b.style.cursor = 'default';
+        }
+
+        if (selected === correct) {
+            btn.classList.add('correct');
+            btn.innerHTML += " ✅";
+        } else {
+            btn.classList.add('wrong');
+            btn.innerHTML += " ❌";
+            buttons[correct].classList.add('correct');
+        }
+        feedback.style.display = 'block';
+    }
+
+    init();
+</script>
+
+</body>
+</html>
